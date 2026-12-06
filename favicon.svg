@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="BirrQuotes logo">
+  <title>BirrQuotes</title>
+  <desc>An abstract letter B constructed from a vertical stem and two open bowls. The bowls open at the bottom-right so the silhouette also reads as opening quotation marks. A gold accent dot inside the lower bowl counter anchors the mark and visually suggests the tail of a Q.</desc>
+
+  <defs>
+    <linearGradient id="bqGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0AD96A"/>
+      <stop offset="100%" stop-color="#05B34D"/>
+    </linearGradient>
+    <linearGradient id="bqGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFD24A"/>
+      <stop offset="100%" stop-color="#F2B91C"/>
+    </linearGradient>
+  </defs>
+
+  <!--
+    Construction (viewBox 0..512, padding 64):
+      * Vertical stem on the left, brand green, rounded ends.
+      * Two open-bowl arcs on the right (open at the bottom-right),
+        drawn as thick stroke paths so the bowls read as open
+        quotation marks. Stacked vertically they form the letter B.
+      * A gold dot inside the lower bowl counter anchors the
+        counter and visually echoes the tail of a Q.
+    All strokes are width 48 with round line caps & joins.
+  -->
+
+  <!-- Vertical stem of the B -->
+  <rect x="128" y="96" width="48" height="320" rx="24" fill="url(#bqGreen)"/>
+
+  <!-- Upper bowl: opens bottom-right, outer radius 104 -->
+  <path d="M 152 96
+           L 248 96
+           C 304 96 344 136 344 184
+           C 344 232 304 272 248 272
+           L 152 272"
+        fill="none"
+        stroke="url(#bqGreen)"
+        stroke-width="48"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+  <!-- Lower bowl: opens bottom-right, outer radius 120 -->
+  <path d="M 152 272
+           L 264 272
+           C 320 272 368 320 368 376
+           C 368 432 320 480 264 480
+           L 152 480"
+        fill="none"
+        stroke="url(#bqGreen)"
+        stroke-width="48"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+  <!-- Gold accent dot inside the lower bowl counter -->
+  <circle cx="248" cy="376" r="26" fill="url(#bqGold)"/>
+</svg>

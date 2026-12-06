@@ -1,0 +1,9 @@
+User-agent: *
+Disallow: /api/
+Disallow: /me/
+Disallow: /saved/
+Disallow: /admin/
+Disallow: /auth/
+Allow: /
+
+# BismiLLAH - fleet static plane (Core_Working_Protocol.md compliant)

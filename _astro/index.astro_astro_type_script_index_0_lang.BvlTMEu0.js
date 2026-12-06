@@ -1,0 +1,8 @@
+import{b as l,a as m}from"./api.CayBgSP2.js";import{a as u,L as d,b as f}from"./lb.HhLx9kjf.js";let i=[];function s(e){const t=document.createElement("div");return t.textContent=e,t.innerHTML}function o(e){window.__bqToast(e)}function c(){const e=document.getElementById("bq-rows");if(e){e.innerHTML="";for(const t of i){const n=document.createElement("tr");n.innerHTML=`
+        <td><span class="row-title">${s(t.name)}</span><span class="row-ar">${s(t.nameArabic??"")}</span></td>
+        <td class="mono faint">${t.slug}</td>
+        <td class="mono">${t.sortOrder}</td>
+        <td><div class="row-actions">
+          <a class="mini" href="/admin/categories/edit?id=${t.id}">Edit</a>
+          <button type="button" class="mini mini-danger" data-act="delete" data-id="${t.id}">Delete</button>
+        </div></td>`,e.appendChild(n)}}}document.getElementById("bq-rows")?.addEventListener("click",async e=>{const t=e.target.closest('button[data-act="delete"]');if(!t)return;const n=u.currentUser;if(!n)return;const r=i.find(a=>a.id===t.dataset.id);if(r&&window.confirm(`Delete ${r.name}? Deletion fails if quotes still reference it.`))try{await l.remove("categories",n,r.id,r),i=i.filter(a=>a.id!==r.id),c(),o("Category deleted.")}catch(a){o(a instanceof d?`${a.message}`:"Delete failed — are quotes still assigned?")}});(async()=>{if(await m())try{i=(await f.scanAll("categories",()=>!0,!0)).sort((t,n)=>(t.sortOrder??0)-(n.sortOrder??0)),c()}catch(e){const t=document.getElementById("bq-rows");t&&(t.innerHTML=`<tr><td colspan="4" class="empty-row">${e instanceof d?e.message:"Could not load categories."}</td></tr>`)}})();
